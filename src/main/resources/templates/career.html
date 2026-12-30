@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Selection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .career-container {
+            background: white;
+            width: 420px;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back-button {
+            background: #64748b;
+        }
+
+        .back-button:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="career-container">
+
+    <h1>Select Your Career Goal</h1>
+
+    <p>Choose your preferred career path to get a personalized learning roadmap.</p>
+
+    <form action="/career" method="post">
+
+        <select name="career" required>
+            <option value="">Choose Your Career</option>
+            <option>Java Developer</option>
+            <option>Python Developer</option>
+            <option>Web Developer</option>
+            <option>Data Analyst</option>
+            <option>Data Scientist</option>
+            <option>AI Engineer</option>
+            <option>Software Engineer</option>
+        </select>
+
+        <button type="submit">Save Career Goal</button>
+
+    </form>
+
+    <a href="/dashboard">
+        <button type="button" class="back-button">
+            Back to Dashboard
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

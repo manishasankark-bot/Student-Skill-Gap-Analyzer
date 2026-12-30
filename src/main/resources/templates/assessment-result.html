@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Assessment Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            color: #1e40af;
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-top: 35px;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 10px;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 16px;
+            border-radius: 9px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .skill-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f5ff;
+            padding: 17px;
+            margin: 12px 0;
+            border-radius: 9px;
+            border-left: 5px solid #2563eb;
+            gap: 15px;
+        }
+
+        .skill-name {
+            color: #334155;
+            font-weight: bold;
+        }
+
+        .level {
+            font-weight: bold;
+            color: #166534;
+            background: #dcfce7;
+            padding: 7px 13px;
+            border-radius: 20px;
+        }
+
+        .improve-card {
+            background: #fff7ed;
+            padding: 17px;
+            margin: 12px 0;
+            border-left: 5px solid #f59e0b;
+            border-radius: 8px;
+        }
+
+        .improve-card strong {
+            color: #92400e;
+        }
+
+        .improve-card p {
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        .action-list {
+            text-align: left;
+            line-height: 2.2;
+            color: #475569;
+            padding-left: 25px;
+        }
+
+        .button-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 8px;
+            font-size: 15px;
+            min-width: 220px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .progress-button {
+            background: #0f766e;
+        }
+
+        .progress-button:hover {
+            background: #115e59;
+        }
+
+        .back-button {
+            background: #64748b;
+        }
+
+        .back-button:hover {
+            background: #475569;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .skill-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            button {
+                width: 100%;
+                margin: 8px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Your Skill Assessment Report</h1>
+
+    <div class="success-message">
+        Your skill assessment has been completed successfully!
+    </div>
+
+    <h2>1. Your Current Skill Levels</h2>
+
+    <div class="skill-card">
+        <span class="skill-name">Core Java</span>
+        <span class="level" th:text="${javaLevel}"></span>
+    </div>
+
+    <div class="skill-card">
+        <span class="skill-name">Object-Oriented Programming</span>
+        <span class="level" th:text="${oopsLevel}"></span>
+    </div>
+
+    <div class="skill-card">
+        <span class="skill-name">SQL and MySQL</span>
+        <span class="level" th:text="${sqlLevel}"></span>
+    </div>
+
+    <div class="skill-card">
+        <span class="skill-name">HTML and CSS</span>
+        <span class="level" th:text="${htmlLevel}"></span>
+    </div>
+
+    <div class="skill-card">
+        <span class="skill-name">Spring Boot</span>
+        <span class="level" th:text="${springLevel}"></span>
+    </div>
+
+    <h2>2. Your Skill Gap Analysis</h2>
+
+    <p>
+        The following skills need more learning and practice
+        based on your assessment.
+    </p>
+
+    <div th:if="${!#lists.isEmpty(improveSkills)}">
+
+        <div class="improve-card"
+             th:each="skill : ${improveSkills}">
+
+            <strong th:text="${skill}"></strong>
+
+            <p>
+                Recommended: Study the basics and practise with projects.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(improveSkills)}"
+         class="success-message">
+
+        Excellent! All assessed skills are at Advanced level.
+
+    </div>
+
+    <h2>3. Recommended Next Actions</h2>
+
+    <p>Follow these steps to improve your technical skills:</p>
+
+    <ul class="action-list">
+        <li>Study the topics in your personalized learning roadmap.</li>
+        <li>Practise Java programming regularly.</li>
+        <li>Build small projects using Java and MySQL.</li>
+        <li>Learn Spring Boot and REST API development.</li>
+        <li>Track your learning progress regularly.</li>
+    </ul>
+
+    <div class="button-container">
+
+        <a href="/roadmap">
+            <button type="button">
+                View Learning Roadmap
+            </button>
+        </a>
+
+        <a href="/progress">
+            <button type="button" class="progress-button">
+                Track My Progress
+            </button>
+        </a>
+
+        <a href="/dashboard">
+            <button type="button" class="back-button">
+                Back to Dashboard
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

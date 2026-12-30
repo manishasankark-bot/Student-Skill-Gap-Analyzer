@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Personalized Learning Roadmap</title>
+    <link rel="stylesheet" href="/style.css">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+        padding: 25px;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: #1e40af;
+        margin-bottom: 15px;
+    }
+
+    .intro {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #475569;
+    }
+
+    .section {
+        background: white;
+        padding: 25px;
+        margin: 25px 0;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .section h2 {
+        color: #1e40af;
+        border-bottom: 2px solid #dbeafe;
+        padding-bottom: 12px;
+    }
+
+    .topic {
+        background: #f1f5ff;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 10px;
+        border-left: 5px solid #2563eb;
+        transition: 0.3s;
+    }
+
+    .topic:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .topic h3 {
+        margin-top: 0;
+        color: #1e40af;
+    }
+
+    .topic p {
+        color: #475569;
+        line-height: 1.6;
+    }
+
+    .topic a {
+        color: #2563eb;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .topic a:hover {
+        text-decoration: underline;
+    }
+
+    .level {
+        color: #166534;
+        font-weight: bold;
+        background: #dcfce7;
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+
+    button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 7px;
+        cursor: pointer;
+        margin: 10px 5px;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    .buttons {
+        text-align: center;
+        margin: 30px;
+    }
+
+    .status {
+        color: #166534;
+        font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 12px;
+        }
+
+        .section {
+            padding: 16px;
+        }
+
+        .topic {
+            padding: 15px;
+        }
+
+        .buttons button {
+            width: 100%;
+            margin: 8px 0;
+        }
+    }
+</style>
+    
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Your Personalized Learning Roadmap</h1>
+
+    <div class="intro">
+
+        <p th:if="${student.careerGoal != null}">
+            Career Goal:
+            <strong th:text="${student.careerGoal}"></strong>
+        </p>
+
+        <p>
+            Learn each topic, explore the resources and complete
+            the practice activities.
+        </p>
+
+    </div>
+
+
+    <!-- CORE JAVA -->
+
+    <div class="section"
+         th:if="${student.javaLevel != null and student.javaLevel != 'Advanced'}">
+
+        <h2>1. Core Java</h2>
+
+        <p>
+            Your Level:
+            <span class="level" th:text="${student.javaLevel}"></span>
+        </p>
+
+        <div class="topic">
+            <h3>Java Basics</h3>
+            <p>Learn Java syntax, program structure and basic programming concepts.</p>
+            <p><strong>Practice:</strong> Write a program to display Hello World.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Java</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Java Basics'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Variables and Data Types</h3>
+            <p>Understand variables, int, double, char, boolean and String.</p>
+            <p><strong>Practice:</strong> Create a program to store and display student details.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Variables</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Variables and Data Types'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Methods and Arrays</h3>
+            <p>Learn reusable methods and how to store multiple values using arrays.</p>
+            <p><strong>Practice:</strong> Find the largest number in an array.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Methods and Arrays</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Methods and Arrays'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Exception Handling</h3>
+            <p>Understand try, catch, finally and exception handling.</p>
+            <p><strong>Practice:</strong> Handle division by zero using try-catch.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Exception Handling</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Exception Handling'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Collections Framework</h3>
+            <p>Learn List, Set, Map and how to manage groups of objects.</p>
+            <p><strong>Practice:</strong> Store student names using ArrayList.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Collections</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Collections Framework'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- OOP -->
+
+    <div class="section"
+         th:if="${student.oopsLevel != null and student.oopsLevel != 'Advanced'}">
+
+        <h2>2. Object-Oriented Programming</h2>
+
+        <p>
+            Your Level:
+            <span class="level" th:text="${student.oopsLevel}"></span>
+        </p>
+
+        <div class="topic">
+            <h3>Classes and Objects</h3>
+            <p>Understand classes, objects, constructors and methods.</p>
+            <p><strong>Practice:</strong> Create a Student class with name and department.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn OOP</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Classes and Objects'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Inheritance</h3>
+            <p>Learn how one class can inherit properties and methods from another.</p>
+            <p><strong>Practice:</strong> Create Parent and Child classes.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Inheritance</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Inheritance'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Polymorphism</h3>
+            <p>Understand method overloading and method overriding.</p>
+            <p><strong>Practice:</strong> Create two classes with overridden methods.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Polymorphism</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Polymorphism'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Abstraction</h3>
+            <p>Learn abstract classes and interfaces.</p>
+            <p><strong>Practice:</strong> Create an abstract Animal class.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Abstraction</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Abstraction'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Encapsulation</h3>
+            <p>Understand private variables, getters and setters.</p>
+            <p><strong>Practice:</strong> Create a BankAccount class with private fields.</p>
+            <a href="https://dev.java/learn/" target="_blank">Learn Encapsulation</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Encapsulation'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SQL AND MYSQL REVISION -->
+
+    <div class="section">
+
+        <h2>3. SQL and MySQL – Revision</h2>
+
+        <p>
+            Your Level:
+            <span class="level" th:text="${student.sqlLevel}"></span>
+        </p>
+
+        <div class="topic">
+            <h3>SQL Basics</h3>
+            <p>Understand databases, tables, rows and columns.</p>
+            <p><strong>Practice:</strong> Create a student database.</p>
+            <a href="https://dev.mysql.com/doc/" target="_blank">Learn SQL Basics</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'SQL Basics'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>SELECT Queries</h3>
+            <p>Learn SELECT, WHERE, ORDER BY and DISTINCT.</p>
+            <p><strong>Practice:</strong> Retrieve student records using SELECT.</p>
+            <a href="https://dev.mysql.com/doc/" target="_blank">Learn SELECT Queries</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'SELECT Queries'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>SQL Joins</h3>
+            <p>Understand INNER JOIN, LEFT JOIN and RIGHT JOIN.</p>
+            <p><strong>Practice:</strong> Combine student and department tables.</p>
+            <a href="https://dev.mysql.com/doc/" target="_blank">Learn SQL Joins</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Joins'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Subqueries</h3>
+            <p>Learn how to write queries inside another query.</p>
+            <p><strong>Practice:</strong> Find students whose marks are above average.</p>
+            <a href="https://dev.mysql.com/doc/" target="_blank">Learn Subqueries</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Subqueries'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Database Normalization</h3>
+            <p>Understand database normalization and reduce data duplication.</p>
+            <p><strong>Practice:</strong> Design normalized student tables.</p>
+            <a href="https://dev.mysql.com/doc/" target="_blank">Learn Database Concepts</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Database Normalization'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- HTML AND CSS -->
+
+    <div class="section"
+         th:if="${student.htmlLevel != null and student.htmlLevel != 'Advanced'}">
+
+        <h2>4. HTML and CSS</h2>
+
+        <p>
+            Your Level:
+            <span class="level" th:text="${student.htmlLevel}"></span>
+        </p>
+
+        <div class="topic">
+            <h3>HTML Structure</h3>
+            <p>Learn HTML tags, elements, headings and paragraphs.</p>
+            <p><strong>Practice:</strong> Create a simple personal webpage.</p>
+            <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+               target="_blank">Learn HTML</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'HTML Structure'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>HTML Forms</h3>
+            <p>Learn form, input, label, button and form validation.</p>
+            <p><strong>Practice:</strong> Create a student registration form.</p>
+            <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms"
+               target="_blank">Learn HTML Forms</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'HTML Forms'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>CSS Selectors</h3>
+            <p>Understand element, class, ID and attribute selectors.</p>
+            <p><strong>Practice:</strong> Design a webpage using CSS selectors.</p>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+               target="_blank">Learn CSS</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'CSS Selectors'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Flexbox and Grid</h3>
+            <p>Learn how to arrange webpage elements using Flexbox and Grid.</p>
+            <p><strong>Practice:</strong> Create a responsive card layout.</p>
+            <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
+               target="_blank">Learn CSS Layout</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Flexbox and Grid'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Responsive Design</h3>
+            <p>Learn how to make webpages work on different screen sizes.</p>
+            <p><strong>Practice:</strong> Make your dashboard mobile-friendly.</p>
+            <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+               target="_blank">Learn Responsive Design</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Responsive Design'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SPRING BOOT -->
+
+    <div class="section"
+         th:if="${student.springLevel != null and student.springLevel != 'Advanced'}">
+
+        <h2>5. Spring Boot</h2>
+
+        <p>
+            Your Level:
+            <span class="level" th:text="${student.springLevel}"></span>
+        </p>
+
+        <div class="topic">
+            <h3>Spring Boot Basics</h3>
+            <p>Understand Spring Boot and how to create applications.</p>
+            <p><strong>Practice:</strong> Create a simple Spring Boot application.</p>
+            <a href="https://spring.io/guides" target="_blank">Learn Spring Boot</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Spring Boot Basics'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Controllers</h3>
+            <p>Learn how controllers handle browser requests.</p>
+            <p><strong>Practice:</strong> Create a controller with a home page route.</p>
+            <a href="https://spring.io/guides" target="_blank">Learn Controllers</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Controllers'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>REST APIs</h3>
+            <p>Understand REST endpoints and HTTP methods.</p>
+            <p><strong>Practice:</strong> Create a simple REST API.</p>
+            <a href="https://spring.io/guides" target="_blank">Learn REST APIs</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'REST APIs'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Spring Data JPA</h3>
+            <p>Learn repositories and database operations using JPA.</p>
+            <p><strong>Practice:</strong> Create a repository for student records.</p>
+            <a href="https://spring.io/projects/spring-data-jpa"
+               target="_blank">Learn Spring Data JPA</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Spring Data JPA'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="topic">
+            <h3>Database Integration</h3>
+            <p>Learn how to connect Spring Boot applications with MySQL.</p>
+            <p><strong>Practice:</strong> Save and retrieve student details from MySQL.</p>
+            <a href="https://dev.mysql.com/doc/" target="_blank">Learn MySQL</a>
+
+            <div th:each="progress : ${progressList}"
+                 th:if="${progress.topic == 'Database Integration'}">
+                <p class="status" th:if="${progress.completed}">Completed</p>
+                <p th:unless="${progress.completed}">Not Completed</p>
+                <form action="/progress/update" method="post">
+                    <input type="hidden" name="progressId" th:value="${progress.id}">
+                    <input type="hidden" name="completed" value="true">
+                    <button type="submit">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ALL SKILLS ADVANCED -->
+
+    <div class="section"
+         th:if="${student.javaLevel == 'Advanced'
+                 and student.oopsLevel == 'Advanced'
+                 and student.sqlLevel == 'Advanced'
+                 and student.htmlLevel == 'Advanced'
+                 and student.springLevel == 'Advanced'}">
+
+        <h2>Excellent Work!</h2>
+
+        <p>You have selected Advanced in all five skills.</p>
+
+    </div>
+
+
+    <!-- NAVIGATION BUTTONS -->
+
+    <div class="buttons">
+
+        <a href="/progress">
+            <button type="button">Track My Progress</button>
+        </a>
+
+        <a href="/dashboard">
+            <button type="button">Back to Dashboard</button>
+        </a>
+
+        <a href="/logout">
+            <button type="button">Logout</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

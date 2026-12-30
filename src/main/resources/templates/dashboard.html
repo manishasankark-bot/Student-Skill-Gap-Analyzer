@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>     <title>Student Dashboard</title>     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="/style.css">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef4ff;
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .welcome, .recommended-skills, .activities,
+    .skill-progress {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 10px #ddd;
+        border: 1px solid #e2e8f0;
+        transition: box-shadow 0.3s ease;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+    .stat-card {
+    background: white;
+    padding: 25px;
+    width: 180px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+.stat-card p {
+    color: #666;
+    font-size: 14px;
+}
+    
+    .recommended-skills ul {
+        list-style-position: inside;
+        padding: 0;
+    }
+    .recommended-skills li {
+    margin: 12px;
+    font-size: 17px;
+    padding: 12px;
+    background: #f1f5ff;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.recommended-skills li:hover {
+    background: #dbeafe;
+    transform: translateX(5px);
+}
+
+    .progress-bar {
+        background: #ddd;
+        height: 22px;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        background: green;
+        height: 22px;
+        border-radius: 20px;
+    }
+
+    .skill-item {
+        text-align: left;
+        margin: 22px 0;
+    }
+
+    .skill-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+
+    .skill-fill {
+        background: #2563eb;
+        height: 22px;
+        border-radius: 20px;
+    }
+
+    .activities button {
+        width: 230px;
+        max-width: 100%;
+    }
+    .activities button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.activities button:hover {
+    background: #1d4ed8;
+    transform: scale(1.05);
+}
+
+    @media (max-width: 600px) {
+        body {
+            padding: 10px;
+        }
+
+        .stat-card {
+            width: 100%;
+        }
+
+        .welcome, .recommended-skills,
+        .activities, .skill-progress {
+            padding: 15px;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Welcome Section -->
+<div class="welcome">
+
+    <h1>Student Dashboard</h1>
+
+    <h2>
+        Welcome,
+        <span th:text="${studentName}">Student</span>!
+    </h2>
+
+    <p>Welcome to your Student Skill Gap Analyzer.</p>
+
+    <div class="stat-card" style="margin: auto;">
+
+        <h3>Your Career Goal</h3>
+
+        <h2 th:text="${careerGoal != null ? careerGoal : 'Not Selected'}">
+            Not Selected
+        </h2>
+
+    </div>
+
+</div>
+
+<!-- Recommended Skills -->
+<div class="recommended-skills">
+
+    <h2>Recommended Skills for Your Career</h2>
+
+    <ul>
+
+        <li th:each="skill : ${recommendedSkills}"
+            th:text="${skill}">
+        </li>
+
+        <li th:if="${#lists.isEmpty(recommendedSkills)}">
+            Please select a career to see recommendations.
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- Overall Statistics -->
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>📚 Total Topics</h3>
+        <h2 th:text="${total}">0</h2>
+        <p>Topics to learn</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>✅ Completed</h3>
+        <h2 th:text="${completed}">0</h2>
+        <p>Topics completed</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>📈 Progress</h3>
+        <h2>
+            <span th:text="${#numbers.formatDecimal(percentage, 1, 1)}">0</span>%
+        </h2>
+        <p>Overall learning progress</p>
+    </div>
+
+</div>
+<!-- Overall Progress -->
+<div class="welcome">
+
+    <h2>📊 Your Overall Learning Progress</h2>
+
+    <div class="progress-bar">
+        <div class="progress-fill"
+             th:style="'width:' + ${percentage} + '%'">
+        </div>
+    </div>
+
+    <h3>
+        <span th:text="${#numbers.formatDecimal(percentage, 1, 1)}">0</span>%
+        Completed
+    </h3>
+
+    <p>Keep learning and improving your skills!</p>
+
+</div>
+
+<!-- Individual Skill Progress -->
+<div class="skill-progress">
+
+    <h2>Individual Skill Progress</h2>
+    <p>Track your learning progress for each technical skill.</p>
+
+    <div class="skill-item" th:each="skill : ${skillProgress}">
+
+        <div class="skill-heading">
+
+            <strong th:text="${skill.name}">Core Java</strong>
+
+            <span>
+                <span th:text="${skill.completed}">0</span> /
+                <span th:text="${skill.total}">0</span>
+                completed
+                (
+                <span th:text="${#numbers.formatDecimal(skill.percentage, 1, 1)}">0</span>%
+                )
+            </span>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="skill-fill"
+                 th:style="'width:' + ${skill.percentage} + '%'">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Activities -->
+<div class="activities">
+
+    <h2>Choose Your Activity</h2>
+
+    <br>
+
+    <a href="/career">
+        <button type="button">Career Selection</button>
+    </a>
+
+    <br><br>
+
+    <a href="/assessment">
+        <button type="button">Skill Assessment</button>
+    </a>
+
+    <br><br>
+
+    <a href="/assessment">
+        <button type="button">Skill Gap Analysis</button>
+    </a>
+
+    <br><br>
+
+    <a href="/roadmap">
+        <button type="button">Learning Roadmap</button>
+    </a>
+
+    <br><br>
+
+    <a href="/progress">
+        <button type="button">Progress Tracking</button>
+    </a>
+
+    <br><br>
+
+    <a href="/logout">
+        <button type="button">Logout</button>
+    </a>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Success</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1 th:text="${message}"></h1>
+
+    <!-- Registration Success -->
+    <div th:if="${message == 'Registration Successful!'}">
+        <a href="/login">
+            <button type="button">Go to Login</button>
+        </a>
+    </div>
+
+    <!-- Login Success -->
+    <div th:if="${message == 'Login Successful!'}">
+        <a href="/dashboard">
+            <button type="button">Go to Dashboard</button>
+        </a>
+    </div>
+
+    <br>
+
+    <a href="/">
+        <button type="button">Home</button>
+    </a>
+
+</body>
+</html>

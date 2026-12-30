@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Progress Tracking</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            padding: 25px;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 25px;
+        }
+
+        .progress-container {
+            max-width: 1000px;
+            width: 95%;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .summary {
+            background: #eff6ff;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #1e40af;
+        }
+
+        .summary p {
+            color: #475569;
+            font-size: 16px;
+        }
+
+        .percentage {
+            color: #166534;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: #e2e8f0;
+            height: 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            height: 25px;
+            background: linear-gradient(90deg, #2563eb, #16a34a);
+            border-radius: 20px;
+            transition: width 0.5s;
+        }
+
+        .topic {
+            padding: 20px;
+            margin: 18px 0;
+            background: #f8faff;
+            border-radius: 12px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .topic h3 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+
+        .topic p {
+            color: #475569;
+        }
+
+        .completed-status {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .pending-status {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            margin: 8px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .dashboard-button {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .progress-container {
+                width: 100%;
+                padding: 18px;
+            }
+
+            select {
+                width: 100%;
+                margin: 8px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Learning Progress</h1>
+
+    <div class="progress-container">
+
+        <div class="summary">
+
+            <h2>Your Overall Progress</h2>
+
+            <p>
+                Completed:
+                <strong th:text="${completed}"></strong>
+            </p>
+
+            <p>
+                Total Topics:
+                <strong th:text="${total}"></strong>
+            </p>
+
+            <h3 class="percentage">
+                <span th:text="${#numbers.formatDecimal(percentage, 1, 1)}"></span>%
+                Completed
+            </h3>
+
+            <div class="progress-bar">
+                <div class="progress-fill"
+                     th:style="'width:' + ${percentage} + '%'">
+                </div>
+            </div>
+
+        </div>
+
+        <h2>Your Learning Topics</h2>
+
+        <div th:each="item : ${progressList}" class="topic">
+
+            <h3 th:text="${item.skillName}"></h3>
+
+            <p th:text="${item.topic}"></p>
+
+            <p>
+                Status:
+                <strong th:if="${item.completed}" class="completed-status">
+                    Completed
+                </strong>
+
+                <strong th:unless="${item.completed}" class="pending-status">
+                    Pending
+                </strong>
+            </p>
+
+            <form action="/progress/update" method="post">
+
+                <input type="hidden"
+                       name="progressId"
+                       th:value="${item.id}">
+
+                <select name="completed">
+
+                    <option value="false"
+                            th:selected="${!item.completed}">
+                        Pending
+                    </option>
+
+                    <option value="true"
+                            th:selected="${item.completed}">
+                        Completed
+                    </option>
+
+                </select>
+
+                <button type="submit">Update Progress</button>
+
+            </form>
+
+        </div>
+
+        <p th:if="${total == 0}" class="empty-message">
+            No learning topics available yet.
+            Please complete your Skill Assessment first.
+        </p>
+
+        <div class="dashboard-button">
+            <a href="/dashboard">
+                <button type="button">Back to Dashboard</button>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
